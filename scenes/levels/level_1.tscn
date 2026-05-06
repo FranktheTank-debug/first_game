@@ -1,0 +1,182 @@
+[gd_scene load_steps=16 format=3 uid="uid://c6l6lvoonv35l"]
+
+[ext_resource type="PackedScene" uid="uid://cacg5mb37x728" path="res://scenes/player.tscn" id="1_ki4px"]
+[ext_resource type="PackedScene" uid="uid://b062ks2x5hvbk" path="res://scenes/tile_map.tscn" id="2_be03x"]
+[ext_resource type="PackedScene" uid="uid://culqdnor13j22" path="res://scenes/ui.tscn" id="2_ue1c0"]
+[ext_resource type="PackedScene" uid="uid://ckuvg7larhg2a" path="res://scenes/coin.tscn" id="3_f1gjd"]
+[ext_resource type="PackedScene" uid="uid://c4n531kb4lall" path="res://scenes/background.tscn" id="3_w8n82"]
+[ext_resource type="PackedScene" uid="uid://jqvf51iy0vck" path="res://scenes/platform.tscn" id="4_4fin2"]
+[ext_resource type="PackedScene" uid="uid://dx1l0bsda8v64" path="res://scenes/block.tscn" id="5_6ap17"]
+[ext_resource type="PackedScene" uid="uid://dmq2uy1dut6lc" path="res://scenes/kill_zone.tscn" id="6_ceg55"]
+[ext_resource type="PackedScene" uid="uid://bin2qca44an68" path="res://scenes/next_level.tscn" id="7_s7b56"]
+[ext_resource type="PackedScene" uid="uid://d24vkrqjnlrk7" path="res://scenes/gamemanager.tscn" id="8_2gyd8"]
+[ext_resource type="PackedScene" uid="uid://t46f6mvdwg05" path="res://scenes/levels/level_2.tscn" id="8_2v71f"]
+[ext_resource type="FontFile" uid="uid://cuhl1lf41um63" path="res://assets/fonts/PixelOperator8.ttf" id="10_fc1v2"]
+
+[sub_resource type="Animation" id="Animation_888nu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(131, -58)]
+}
+
+[sub_resource type="Animation" id="Animation_7csa2"]
+resource_name = "new_animation"
+length = 2.1
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(125, -41), Vector2(319, -104)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6iri0"]
+_data = {
+"RESET": SubResource("Animation_888nu"),
+"new_animation": SubResource("Animation_7csa2")
+}
+
+[node name="Level1" type="Node2D"]
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="UI" parent="Interface" instance=ExtResource("2_ue1c0")]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(0.989031, 0.900275)
+
+[node name="World" type="Node" parent="."]
+
+[node name="Player" parent="World" instance=ExtResource("1_ki4px")]
+unique_name_in_owner = true
+position = Vector2(-3, 8)
+rightLimit = 1490
+bottomLimit = 59
+
+[node name="Background" parent="World" instance=ExtResource("3_w8n82")]
+
+[node name="Level" parent="World" instance=ExtResource("2_be03x")]
+position = Vector2(80, -150)
+layer_0/tile_data = PackedInt32Array(589892, 0, 0, 655427, 0, 1, 720962, 0, 1, 786498, 0, 1, 655426, 0, 1, 589891, 0, 0, 589890, 0, 0, 917570, 0, 1, 852034, 0, 1, 720963, 0, 1, 852035, 0, 1, 786500, 0, 1, 720964, 0, 1, 720965, 0, 1, 655429, 0, 1, 589893, 0, 0, 655428, 0, 1, 786499, 0, 1, 917571, 0, 1, 852036, 0, 1, 917572, 0, 1, 786501, 0, 1, 786502, 0, 1, 720966, 0, 1, 655431, 0, 1, 589895, 0, 0, 589894, 0, 0, 655430, 0, 1, 917573, 0, 1, 852038, 0, 1, 786503, 0, 1, 720967, 0, 1, 655432, 0, 1, 589896, 0, 0, 917574, 0, 1, 852039, 0, 1, 917575, 0, 1, 852040, 0, 1, 786504, 0, 1, 720968, 0, 1, 917576, 0, 1, 852037, 0, 1, 720882, 0, 0, 720883, 0, 0, 720884, 0, 0, 720880, 0, 0, 720881, 0, 0, 720885, 0, 0, 720886, 0, 0, 720887, 0, 0, 720888, 0, 0, 720889, 0, 0, 720890, 0, 0, 720891, 0, 0, 720892, 0, 0, 720893, 0, 0, 720894, 0, 0, 720895, 0, 0, 655360, 0, 0, 655361, 0, 0, 655362, 0, 0, 655363, 0, 0, 589841, 0, 1, 589842, 0, 1, 589843, 0, 1, 589844, 0, 1, 524310, 655360, 0, 524311, 655360, 0, 393235, 131072, 4, 524305, 0, 0, 655377, 0, 1, 655378, 0, 1, 524308, 0, 0, 524306, 0, 0, 720913, 0, 1, 720914, 0, 1, 524307, 0, 0, 655379, 0, 1, 655380, 0, 1, 720916, 0, 1, 720915, 0, 1, 524309, 589824, 0, 524312, 720896, 0, 524313, 0, 0, 393242, 196608, 8, 327706, 196608, 8, 262170, 196608, 7, 131098, 131072, 4, 458778, 196608, 8, 524314, 0, 0, 589850, 0, 1, 655386, 0, 1, 720922, 0, 1, 589849, 0, 1, 655385, 0, 1, 720921, 0, 1, 524315, 0, 0, 589851, 0, 1, 655387, 0, 1, 589852, 0, 1, 524316, 0, 0, 655388, 0, 1, 720923, 0, 1, 720924, 0, 1, 589906, 0, 0, 917586, 0, 1, 852050, 0, 1, 786514, 0, 1, 720978, 0, 1, 655442, 0, 1, 589907, 0, 0, 589908, 0, 0, 589909, 0, 0, 589910, 0, 0, 589911, 0, 0, 720979, 0, 1, 786515, 0, 1, 852051, 0, 1, 917587, 0, 1, 852052, 0, 1, 852053, 0, 1, 917589, 0, 1, 917590, 0, 1, 917588, 0, 1, 917591, 0, 1, 852055, 0, 1, 786519, 0, 1, 720983, 0, 1, 655447, 0, 1, 655446, 0, 1, 655445, 0, 1, 655444, 0, 1, 655443, 0, 1, 720980, 0, 1, 720981, 0, 1, 786516, 0, 1, 786517, 0, 1, 786518, 0, 1, 720982, 0, 1, 852054, 0, 1, 589912, 0, 1, 524376, 0, 1, 458840, 0, 1, 393304, 0, 1, 327768, 0, 1, 262232, 0, 1, 196696, 0, 1, 131160, 0, 1, 65624, 0, 1, 88, 0, 1, -65448, 0, 1, 655448, 0, 1, 720984, 0, 1, 786520, 0, 1, 852056, 0, 1, 917592, 0, 1, 524370, 0, 11, 524371, 0, 11, 524372, 0, 11, 524373, 0, 11, 524374, 0, 11, 524375, 0, 11)
+
+[node name="Coins" type="Node" parent="World"]
+
+[node name="Coin" parent="World/Coins" instance=ExtResource("3_f1gjd")]
+position = Vector2(81, -1)
+
+[node name="Coin2" parent="World/Coins" instance=ExtResource("3_f1gjd")]
+position = Vector2(80, -44)
+
+[node name="Coin3" parent="World/Coins" instance=ExtResource("3_f1gjd")]
+position = Vector2(417, -28)
+
+[node name="Coin4" parent="World/Coins" instance=ExtResource("3_f1gjd")]
+position = Vector2(433, -26)
+
+[node name="Coin5" parent="World/Coins" instance=ExtResource("3_f1gjd")]
+position = Vector2(449, -25)
+
+[node name="Coin6" parent="World/Coins" instance=ExtResource("3_f1gjd")]
+position = Vector2(465, -26)
+
+[node name="Coin8" parent="World/Coins" instance=ExtResource("3_f1gjd")]
+position = Vector2(480, -28)
+
+[node name="Coin7" parent="World/Coins" instance=ExtResource("3_f1gjd")]
+position = Vector2(1193, -14)
+
+[node name="Platforms" type="Node" parent="World"]
+
+[node name="Platform" parent="World/Platforms" instance=ExtResource("4_4fin2")]
+position = Vector2(80, -30)
+
+[node name="Platform2" parent="World/Platforms" instance=ExtResource("4_4fin2")]
+position = Vector2(131, -58)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="World/Platforms/Platform2"]
+libraries = {
+"": SubResource("AnimationLibrary_6iri0")
+}
+autoplay = "new_animation"
+
+[node name="Flag" parent="World" instance=ExtResource("7_s7b56")]
+unique_name_in_owner = true
+position = Vector2(1473, -13)
+next_level_scene = ExtResource("8_2v71f")
+
+[node name="Gamemanager" parent="World" instance=ExtResource("8_2gyd8")]
+unique_name_in_owner = true
+
+[node name="Blocks" type="Node" parent="World"]
+
+[node name="block" parent="World/Blocks" instance=ExtResource("5_6ap17")]
+position = Vector2(1192, -51)
+
+[node name="block2" parent="World/Blocks" instance=ExtResource("5_6ap17")]
+position = Vector2(1284, -55)
+
+[node name="WorldText" type="Label" parent="World"]
+offset_left = -71.0
+offset_top = -53.0
+offset_right = 211.0
+offset_bottom = -30.0
+theme_override_fonts/font = ExtResource("10_fc1v2")
+theme_override_font_sizes/font_size = 8
+text = "You need coins to jump"
+
+[node name="WorldText2" type="Label" parent="World"]
+offset_left = 513.0
+offset_top = -76.0
+offset_right = 795.0
+offset_bottom = -53.0
+theme_override_fonts/font = ExtResource("10_fc1v2")
+theme_override_font_sizes/font_size = 8
+text = "Jump as far as you can ->"
+
+[node name="WorldText4" type="Label" parent="World"]
+offset_left = 513.0
+offset_top = -104.0
+offset_right = 795.0
+offset_bottom = -81.0
+theme_override_fonts/font = ExtResource("10_fc1v2")
+theme_override_font_sizes/font_size = 8
+text = "Press v to view where to go. Press v again to make the arrow dissapear."
+autowrap_mode = 3
+
+[node name="WorldText3" type="Label" parent="World"]
+offset_left = 1128.0
+offset_top = -72.0
+offset_right = 1410.0
+offset_bottom = -49.0
+theme_override_fonts/font = ExtResource("10_fc1v2")
+theme_override_font_sizes/font_size = 8
+text = "Blocks have coins too"
+
+[node name="KillZone" parent="World" instance=ExtResource("6_ceg55")]
+unique_name_in_owner = true
+z_index = 3
+position = Vector2(156, 58)
+movingSpeed = 70

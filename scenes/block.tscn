@@ -1,0 +1,89 @@
+[gd_scene load_steps=8 format=3 uid="uid://dx1l0bsda8v64"]
+
+[ext_resource type="Script" path="res://scripts/block.gd" id="1_xq8op"]
+[ext_resource type="Texture2D" uid="uid://wv05xwdururx" path="res://assets/sprites/world_tileset.png" id="2_7bobm"]
+[ext_resource type="PackedScene" uid="uid://ckuvg7larhg2a" path="res://scenes/coin.tscn" id="3_vbu5w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v085w"]
+size = Vector2(16, 18)
+
+[sub_resource type="Animation" id="Animation_qxx13"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Coin:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Coin:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pcmtf"]
+resource_name = "coin_collect"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Coin:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Coin:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -18)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qd2au"]
+_data = {
+"RESET": SubResource("Animation_qxx13"),
+"coin_collect": SubResource("Animation_pcmtf")
+}
+
+[node name="block" type="StaticBody2D"]
+collision_layer = 4
+script = ExtResource("1_xq8op")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_7bobm")
+region_enabled = true
+region_rect = Rect2(16, 32, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_v085w")
+
+[node name="Coin" parent="." instance=ExtResource("3_vbu5w")]
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_qd2au")
+}

@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://devqaluudxyp4"]
+
+[ext_resource type="Script" path="res://scripts/Fruit.gd" id="1_h0ww4"]
+[ext_resource type="Texture2D" uid="uid://bp1r564aqiwnt" path="res://assets/sprites/fruit.png" id="2_s32rm"]
+[ext_resource type="AudioStream" uid="uid://dqb7tpn037hx" path="res://assets/sounds/power_up.wav" id="3_6lugq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qhci4"]
+radius = 8.01561
+
+[node name="Fruit" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_h0ww4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+shape = SubResource("CircleShape2D_qhci4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_s32rm")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="powerUp" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_6lugq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,187 @@
+[gd_scene load_steps=17 format=3 uid="uid://cfisktuu30jip"]
+
+[ext_resource type="PackedScene" uid="uid://cacg5mb37x728" path="res://scenes/player.tscn" id="1_nemps"]
+[ext_resource type="PackedScene" uid="uid://dtyf2b47q0u8c" path="res://scenes/ui.tscn" id="2_3xf5k"]
+[ext_resource type="PackedScene" uid="uid://b062ks2x5hvbk" path="res://scenes/tile_map.tscn" id="2_40aca"]
+[ext_resource type="PackedScene" uid="uid://jqvf51iy0vck" path="res://scenes/platform.tscn" id="3_qb0p4"]
+[ext_resource type="PackedScene" uid="uid://ckuvg7larhg2a" path="res://scenes/coin.tscn" id="4_w0cvg"]
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="5_ejwjs"]
+[ext_resource type="PackedScene" uid="uid://dmq2uy1dut6lc" path="res://scenes/kill_zone.tscn" id="6_iy4bf"]
+[ext_resource type="Script" path="res://scripts/coin.gd" id="6_vfk0p"]
+[ext_resource type="PackedScene" uid="uid://dx1l0bsda8v64" path="res://scenes/block.tscn" id="7_vohdh"]
+
+[sub_resource type="Animation" id="Animation_2f6og"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(191, 83)]
+}
+
+[sub_resource type="Animation" id="Animation_c4ru1"]
+resource_name = "moving"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(70, 87), Vector2(191, 83)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0f3dy"]
+_data = {
+"RESET": SubResource("Animation_2f6og"),
+"moving": SubResource("Animation_c4ru1")
+}
+
+[sub_resource type="Animation" id="Animation_wvfs8"]
+resource_name = "new_animation"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1499, 213), Vector2(1498, 99)]
+}
+
+[sub_resource type="Animation" id="Animation_016gv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1499, 213)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pmbn8"]
+_data = {
+"RESET": SubResource("Animation_016gv"),
+"new_animation": SubResource("Animation_wvfs8")
+}
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qab7d"]
+distance = 12.0
+
+[node name="level1" type="Node2D"]
+script = ExtResource("6_vfk0p")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_nemps")]
+position = Vector2(-296, 146)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+position = Vector2(-1, -6)
+zoom = Vector2(3, 3)
+
+[node name="UI" parent="CharacterBody2D" instance=ExtResource("2_3xf5k")]
+unique_name_in_owner = true
+
+[node name="TileMap" parent="." instance=ExtResource("2_40aca")]
+layer_0/tile_data = PackedInt32Array(589892, 0, 0, 655427, 0, 1, 720962, 0, 1, 786498, 0, 1, 655426, 0, 1, 589891, 0, 0, 589890, 0, 0, 917570, 0, 1, 852034, 0, 1, 720963, 0, 1, 852035, 0, 1, 786500, 0, 1, 720964, 0, 1, 720965, 0, 1, 655429, 0, 1, 589893, 0, 0, 655428, 0, 1, 786499, 0, 1, 917571, 0, 1, 852036, 0, 1, 917572, 0, 1, 786501, 0, 1, 786502, 0, 1, 720966, 0, 1, 655431, 0, 1, 589895, 0, 0, 589894, 0, 0, 655430, 0, 1, 917573, 0, 1, 852038, 0, 1, 786503, 0, 1, 720967, 0, 1, 655432, 0, 1, 589896, 0, 0, 917574, 0, 1, 852039, 0, 1, 917575, 0, 1, 852040, 0, 1, 786504, 0, 1, 720968, 0, 1, 917576, 0, 1, 852037, 0, 1, 720882, 0, 0, 720883, 0, 0, 720884, 0, 0, 720880, 0, 0, 720881, 0, 0, 720885, 0, 0, 720886, 0, 0, 720887, 0, 0, 720888, 0, 0, 720889, 0, 0, 720890, 0, 0, 720891, 0, 0, 720892, 0, 0, 720893, 0, 0, 720894, 0, 0, 720895, 0, 0, 655360, 0, 0, 655361, 0, 0, 655362, 0, 0, 655363, 0, 0, 589841, 0, 1, 589842, 0, 1, 589843, 0, 1, 589844, 0, 1, 524310, 655360, 0, 524311, 655360, 0, 393235, 131072, 4, 524305, 0, 0, 655377, 0, 1, 655378, 0, 1, 524308, 0, 0, 524306, 0, 0, 720913, 0, 1, 720914, 0, 1, 524307, 0, 0, 655379, 0, 1, 655380, 0, 1, 720916, 0, 1, 720915, 0, 1, 524309, 589824, 0, 524312, 720896, 0, 524313, 0, 0, 393242, 196608, 8, 327706, 196608, 8, 262170, 196608, 7, 131098, 131072, 4, 458778, 196608, 8, 524314, 0, 0, 589850, 0, 1, 655386, 0, 1, 720922, 0, 1, 589849, 0, 1, 655385, 0, 1, 720921, 0, 1, 524315, 0, 0, 589851, 0, 1, 655387, 0, 1, 589852, 0, 1, 524316, 0, 0, 655388, 0, 1, 720923, 0, 1, 720924, 0, 1, 720879, 0, 0, 720878, 0, 0, 720877, 0, 0, 655457, 0, 0, 655458, 0, 0, 655459, 0, 0, 655460, 0, 0, 655461, 0, 0, 655462, 0, 0, 655463, 0, 0, 720993, 0, 1, 786529, 0, 1, 852065, 0, 1, 917601, 0, 1, 983137, 0, 1, 1048673, 0, 1, 1048674, 0, 1, 1048675, 0, 1, 1048676, 0, 1, 1048677, 0, 1, 1048678, 0, 1, 1048679, 0, 1, 983143, 0, 1, 917607, 0, 1, 852071, 0, 1, 786535, 0, 1, 720999, 0, 1, 720998, 0, 1, 720997, 0, 1, 720996, 0, 1, 720995, 0, 1, 720994, 0, 1, 786530, 0, 1, 852066, 0, 1, 917602, 0, 1, 983138, 0, 1, 983139, 0, 1, 917603, 0, 1, 852067, 0, 1, 786531, 0, 1, 786532, 0, 1, 852068, 0, 1, 917604, 0, 1, 983140, 0, 1, 786533, 0, 1, 786534, 0, 1, 852070, 0, 1, 917606, 0, 1, 983142, 0, 1, 983141, 0, 1, 917605, 0, 1, 852069, 0, 1, 1114209, 0, 1, 1179745, 0, 1, 1245281, 0, 1, 1310817, 0, 1, 1310818, 0, 1, 1310819, 0, 1, 1310820, 0, 1, 1310821, 0, 1, 1310822, 0, 1, 1245286, 0, 1, 1179750, 0, 1, 1114214, 0, 1, 1114215, 0, 1, 1179751, 0, 1, 1245287, 0, 1, 1114213, 0, 1, 1114212, 0, 1, 1114211, 0, 1, 1114210, 0, 1, 1179746, 0, 1, 1245282, 0, 1, 1245283, 0, 1, 1179747, 0, 1, 1179748, 0, 1, 1245284, 0, 1, 1245285, 0, 1, 1179749, 0, 1, 1310823, 0, 1, 917608, 262144, 9, 917609, 262144, 9, 917610, 262144, 9, 917611, 262144, 9, 917612, 262144, 9, 917613, 262144, 9, 917614, 262144, 9, 983144, 262144, 10, 1048680, 262144, 10, 1114216, 262144, 10, 1179752, 262144, 10, 1245288, 262144, 10, 1310824, 262144, 10, 1310825, 262144, 10, 1245289, 262144, 10, 1245290, 262144, 10, 1245291, 262144, 10, 1245292, 262144, 10, 1245293, 262144, 10, 1310829, 262144, 10, 1310830, 262144, 10, 1310828, 262144, 10, 1310827, 262144, 10, 1310826, 262144, 10, 1179754, 262144, 10, 1114218, 262144, 10, 1048682, 262144, 10, 1048681, 262144, 10, 983145, 262144, 10, 1114217, 262144, 10, 1179753, 262144, 10, 983146, 262144, 10, 1114219, 262144, 10, 1179755, 262144, 10, 1048683, 262144, 10, 1048684, 262144, 10, 983148, 262144, 10, 1114220, 262144, 10, 983147, 262144, 10, 1179756, 262144, 10, 1048685, 262144, 10, 1114221, 262144, 10, 1179757, 262144, 10, 983149, 262144, 10, 1114222, 262144, 10, 1179758, 262144, 10, 1048686, 262144, 10, 983150, 262144, 10, 1245294, 262144, 10, 655464, 589824, 0, 655465, 655360, 0, 655466, 655360, 0, 655467, 655360, 0, 655468, 655360, 0, 655469, 655360, 0, 655470, 720896, 0, 655471, 0, 0, 721007, 0, 1, 786543, 0, 1, 852079, 0, 1, 852080, 0, 1, 917616, 0, 1, 983152, 0, 1, 1048688, 0, 1, 1048687, 0, 1, 1114223, 0, 1, 1179759, 0, 1, 1245295, 0, 1, 1310831, 0, 1, 1310832, 0, 1, 983151, 0, 1, 917615, 0, 1, 721008, 0, 1, 786544, 0, 1, 1114224, 0, 1, 1179760, 0, 1, 1245296, 0, 1, 655472, 0, 0, 589923, 65536, 3, 589924, 65536, 3, 589925, 65536, 3)
+
+[node name="Gamemanager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_ejwjs")
+
+[node name="Platforms" type="Node" parent="."]
+
+[node name="PlatformStill" parent="Platforms" instance=ExtResource("3_qb0p4")]
+position = Vector2(-3, 124)
+
+[node name="PlatformMoving" parent="Platforms" instance=ExtResource("3_qb0p4")]
+position = Vector2(191, 83)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/PlatformMoving"]
+libraries = {
+"": SubResource("AnimationLibrary_0f3dy")
+}
+autoplay = "moving"
+
+[node name="PlatformStill2" parent="Platforms" instance=ExtResource("3_qb0p4")]
+position = Vector2(1409, 212)
+
+[node name="Platform" parent="Platforms" instance=ExtResource("3_qb0p4")]
+position = Vector2(1499, 213)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/Platform"]
+libraries = {
+"": SubResource("AnimationLibrary_pmbn8")
+}
+autoplay = "new_animation"
+
+[node name="Coins" type="Node" parent="."]
+script = ExtResource("6_vfk0p")
+
+[node name="Coin" parent="Coins" instance=ExtResource("4_w0cvg")]
+position = Vector2(-2, 108)
+
+[node name="Coin7" parent="Coins" instance=ExtResource("4_w0cvg")]
+position = Vector2(374, 121)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("4_w0cvg")]
+position = Vector2(215, 66)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("4_w0cvg")]
+position = Vector2(215, 66)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("4_w0cvg")]
+position = Vector2(358, 122)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("4_w0cvg")]
+position = Vector2(340, 121)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("4_w0cvg")]
+position = Vector2(-3, 150)
+
+[node name="Coin8" parent="Coins" instance=ExtResource("4_w0cvg")]
+position = Vector2(1102, 136)
+
+[node name="Coin9" parent="Coins" instance=ExtResource("4_w0cvg")]
+position = Vector2(1273, 194)
+
+[node name="Coin10" parent="Coins" instance=ExtResource("4_w0cvg")]
+position = Vector2(1341, 193)
+
+[node name="Coin11" parent="Coins" instance=ExtResource("4_w0cvg")]
+position = Vector2(439, 120)
+
+[node name="KillZone" parent="." instance=ExtResource("6_iy4bf")]
+position = Vector2(-6, 283)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+position = Vector2(829, 1)
+shape = SubResource("WorldBoundaryShape2D_qab7d")
+
+[node name="Blocks" type="Node" parent="."]
+
+[node name="question_block" parent="Blocks" instance=ExtResource("7_vohdh")]
+position = Vector2(1101, 100)
+region_rect = Rect2(0, 32, 16, 16)
+
+[node name="question_block2" parent="Blocks" instance=ExtResource("7_vohdh")]
+position = Vector2(1182, 98)
+region_rect = Rect2(0, 32, 16, 16)

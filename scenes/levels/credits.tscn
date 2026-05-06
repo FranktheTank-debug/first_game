@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3 uid="uid://bq6xf67nscple"]
+
+[ext_resource type="FontFile" uid="uid://cuhl1lf41um63" path="res://assets/fonts/PixelOperator8.ttf" id="1_fd2x2"]
+
+[node name="Credits" type="Node2D"]
+
+[node name="End_message" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="End_message"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 28.9
+anchor_bottom = 16.3
+offset_bottom = -6.10352e-05
+
+[node name="Label" type="Label" parent="End_message/Panel"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 40.0
+offset_right = 1113.0
+offset_bottom = 219.0
+theme_override_fonts/font = ExtResource("1_fd2x2")
+text = "Thank you for playing my game
+
+Credits:
+
+Music: From Brackey's asset set 
+
+Art: Frank Ascencio and Brackey's asset set
+
+Game Design and Programming: Me Frank Ascencio
+"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="End_message/Panel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 300.0
+offset_right = 1120.0
+offset_bottom = 479.0
+theme_override_fonts/font = ExtResource("1_fd2x2")
+text = "This part of the credits is dedicated to you and only you princess I love you and thank you for playing my game I don't know how hard it was for you and Im sorry for taking so long for some reason I tried adding a lot of different things and you might not even see some of those things. I love you a lot and thank you for always supporting me babe I love you so much and again this message is for your version of the game only I love you so so much. I'm gonna go make another game now but I love you so damn much baby."
+autowrap_mode = 3

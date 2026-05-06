@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bin2qca44an68"]
+
+[ext_resource type="Script" path="res://scripts/next_level.gd" id="1_6fcn0"]
+[ext_resource type="AudioStream" uid="uid://2q2rjc2vyv4q" path="res://assets/sounds/next_level.wav" id="1_33106"]
+[ext_resource type="Texture2D" uid="uid://dj1hc6r6vlnhj" path="res://assets/sprites/flag.png" id="3_jranx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ctti"]
+size = Vector2(20, 19)
+
+[node name="nextLevel" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_6fcn0")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.41
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_7ctti")
+
+[node name="nextLevel" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("1_33106")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("3_jranx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

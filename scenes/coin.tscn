@@ -1,0 +1,171 @@
+[gd_scene load_steps=19 format=3 uid="uid://ckuvg7larhg2a"]
+
+[ext_resource type="Texture2D" uid="uid://beb6ip01gnsv0" path="res://assets/sprites/coin.png" id="1_1wo1q"]
+[ext_resource type="AudioStream" uid="uid://dy5c564kee3tb" path="res://assets/sounds/coin.wav" id="2_2v53n"]
+[ext_resource type="AudioStream" uid="uid://b36fafh1ntkk" path="res://assets/sounds/hurt.wav" id="3_5krhs"]
+
+[sub_resource type="GDScript" id="GDScript_8lp0i"]
+script/source = "extends Area2D
+
+@onready var game_manager = %Gamemanager
+@onready var coin_sfx = $coinSFX
+@onready var hit = $hit
+
+
+@export var playerCoin : bool = false
+
+const projectileSPEED = 400
+var shotB = false
+var dir : Vector2
+var coinCollected = false
+func playCoinSFX():
+	coin_sfx.play()
+
+func shot(direction):
+	playerCoin = true
+	dir = direction
+	shotB = true
+	
+func _process(delta):
+	if shotB:
+		position.x += dir[0] * projectileSPEED * delta 
+		position.y += dir[1]* projectileSPEED * delta
+
+func _on_body_entered(body):
+	if !coinCollected:
+		if body is TileMap:
+			if playerCoin:
+				queue_free()
+		else:
+			if body.is_in_group(\"enemies\") and playerCoin:
+				queue_free()
+				hit.play()
+				body.gotHit()
+			elif body.collision_layer == 2 and !playerCoin:
+				game_manager.coinAmount += 1;
+				playCoinSFX()
+				hide()  
+				coinCollected = true
+				await coin_sfx.finished
+				queue_free()
+				
+			
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8g6u"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ifj"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m22fx"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yelot"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7b8n6"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amm37"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkrag"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m864t"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1sigq"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cq1nd"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey553"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_so2xw"]
+atlas = ExtResource("1_1wo1q")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_01dib"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8g6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ifj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m22fx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yelot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b8n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_amm37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkrag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m864t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1sigq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cq1nd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ey553")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_so2xw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qj6yb"]
+radius = 7.0
+
+[node name="Coin" type="Area2D"]
+z_index = 1
+collision_mask = 19
+script = SubResource("GDScript_8lp0i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_01dib")
+autoplay = "default"
+frame_progress = 0.290732
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_qj6yb")
+
+[node name="coinSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_2v53n")
+bus = &"SFX"
+
+[node name="hit" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_5krhs")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
